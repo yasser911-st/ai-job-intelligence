@@ -1,0 +1,61 @@
+version: 1
+sources:
+  - id: mouad_bennali
+    name: "Mouad Ben'nali"
+    type: creator
+    role: primary_signal
+    topics:
+      - ai_tools
+      - ai_agents
+      - automation
+      - cybersecurity
+      - practical_workflows
+    urls:
+      instagram: "https://www.instagram.com/benmouad.ai/"
+      newsletter: "https://mouadbennali.substack.com/"
+    verification:
+      required: true
+      preferred_evidence:
+        - official_documentation
+        - company_announcement
+        - security_advisory
+        - credible_independent_reporting
+    access_note: "Only public posts and newsletter issues; no private Stories or gated content."
+
+  - id: zeta_233
+    name: "Zeta"
+    type: creator
+    role: secondary_analysis
+    topics:
+      - ai_industry
+      - model_business_impact
+      - technology_analysis
+      - jobs_and_economy
+    urls:
+      instagram: "https://www.instagram.com/zeta_233/"
+      newsletter: "https://zeta233.substack.com/"
+    verification:
+      required: true
+      preferred_evidence:
+        - official_documentation
+        - company_announcement
+        - research_paper
+        - credible_independent_reporting
+    access_note: "Only public posts and newsletter issues; no private Stories or gated content."
+
+editorial_policy:
+  lookback_hours: 24
+  no_update_label: "quiet_day"
+  separate_fact_from_opinion: true
+  require_published_date: true
+  require_source_url: true
+  never_treat_creator_claim_as_primary_evidence: true
+  never_auto_install_or_purchase: true
+  human_approval_required_for_external_actions: true
+  priorities:
+    - ai_building_and_coding
+    - agents_and_automation
+    - cybersecurity_and_data_safety
+    - business_operations
+    - employability_and_job_market
+    - major_model_and_platform_changes
