@@ -26,7 +26,8 @@ class EvaluateVacancyTests(unittest.TestCase):
             "salary_contract": None,
             "company_progression": None,
         })
-        self.assertEqual(result["score"], 75.0)
+        # (4/5 * 40 + 3/5 * 30) / 70 * 100 = 71.4
+        self.assertEqual(result["score"], 71.4)
         self.assertEqual(result["evidence_coverage"], 70.0)
         self.assertIsNone(result["breakdown"]["salary_contract"]["weighted_points"])
 
