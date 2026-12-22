@@ -58,6 +58,20 @@ class StorageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             canonicalize_url("javascript:alert(1)")
 
+    def test_hash_uses_full_content_not_summary(self):
+        self.store.add_item({**self.item, "url": "https://example.com/a", "content": "Full body A", "summary": "Same summary"})
+        self.store.add_item({**self.item, "url": "https://example.com/b", "content": "Full body B", "summary": "Same summary"})
+        hashes = {row["url"]: row["content_hash"] for row in self.store.list_items()}
+        self.assertNotEqual(hashes["https://example.com/a"], hashes["https://example.com/b"])
+
+    def test_hash_falls_back_to_summary_when_no_full_content(self):
+        self.store.add_item(self.item)
+        saved = self.store.list_items()[0]
+        self.assertEqual(saved["content_hash"], self.store.list_items()[0]["content_hash"])
+        self.store2 = IntelligenceStore(Path(self.temp.name) / "items2.sqlite3")
+        self.store2.add_item({**self.item, "summary": "Different summary"})
+        self.assertNotEqual(saved["content_hash"], self.store2.list_items()[0]["content_hash"])
+
 
 if __name__ == "__main__":
     unittest.main()
