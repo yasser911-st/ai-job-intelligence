@@ -41,6 +41,12 @@ def canonicalize_url(url: str) -> str:
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, parts.query, ""))
 
 
+def _hash_payload(item: dict[str, Any]) -> str:
+    """Hash the full content when available; fall back to summary for legacy items."""
+    text = item.get("content") or item.get("full_text") or item.get("summary") or ""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 class IntelligenceStore:
     """Small standard-library SQLite repository; no network or AI calls."""
 
@@ -62,7 +68,7 @@ class IntelligenceStore:
 
         url = canonicalize_url(item["url"])
         payload = item.get("summary") or ""
-        content_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        content_hash = _hash_payload(item)
         metadata = json.dumps(item.get("metadata") or {}, sort_keys=True)
 
         with self.connect() as connection:
